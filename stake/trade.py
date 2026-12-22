@@ -226,13 +226,20 @@ class TradesClient(BaseClient):
         """
         return await self._trade(self._client.exchange.quick_buy, request)
 
-    async def sell(self, request: MarketSellRequest) -> TradeResponse:
+    async def sell(
+        self,
+        request: Union[MarketSellRequest, LimitSellRequest, StopSellRequest],
+        check_success: bool = True,
+    ) -> TradeResponse:
         """Creates an order to sell equities.
 
         Args:
             request: the sell request
+            check_success: whether to verify matching transaction immediately
 
         Returns:
             the TradeResponse object
         """
-        return await self._trade(self._client.exchange.sell_orders, request)
+        return await self._trade(
+            self._client.exchange.sell_orders, request, check_success=check_success
+        )
